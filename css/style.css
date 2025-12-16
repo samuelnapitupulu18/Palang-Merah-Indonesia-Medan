@@ -1,0 +1,459 @@
+/* style.css */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+/* ---------- GLOBAL ---------- */
+
+:root {
+    --pmi-red: #ce2029;
+    --pmi-red-dark: #a81a21;
+    --pmi-dark: #1f2933;
+    --pmi-light: #f8f9fa;
+    --pmi-muted: #6c757d;
+    --transition-fast: 0.2s ease-out;
+    --transition-normal: 0.3s ease-out;
+}
+
+/* Removed html height to avoid sticky footer issues */
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: #333;
+    background: radial-gradient(circle at top left, #ffe5e8 0, #f8f9fa 40%, #ffffff 100%);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    position: relative;
+    /* Ensure positioning context */
+}
+
+main {
+    flex: 1 0 auto;
+    /* Robust flex grow */
+    width: 100%;
+}
+
+a {
+    text-decoration: none;
+    transition: color var(--transition-fast);
+}
+
+a:hover {
+    color: var(--pmi-red-dark);
+}
+
+.navbar {
+    backdrop-filter: blur(8px);
+    background: linear-gradient(90deg, var(--pmi-red) 0%, #ff4b5c 70%) !important;
+}
+
+.navbar-brand {
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.shadow-soft {
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+
+.text-danger {
+    color: var(--pmi-red) !important;
+}
+
+.bg-danger {
+    background-color: var(--pmi-red) !important;
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, var(--pmi-red), var(--pmi-red-dark));
+    border-color: var(--pmi-red);
+    color: #fff;
+    transition: background-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+    box-shadow: 0 8px 16px rgba(206, 32, 41, 0.3);
+}
+
+.btn-danger:hover {
+    background: linear-gradient(135deg, var(--pmi-red-dark), #7e1016);
+    border-color: var(--pmi-red-dark);
+    transform: translateY(-1px) scale(1.02);
+    box-shadow: 0 12px 25px rgba(206, 32, 41, 0.45);
+}
+
+.btn-outline-light {
+    border-width: 1.6px;
+}
+
+.section-title {
+    position: relative;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    font-size: .85rem;
+    color: var(--pmi-muted);
+    margin-bottom: .25rem;
+}
+
+.section-heading {
+    font-weight: 700;
+    color: var(--pmi-dark);
+}
+
+.section-title::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -8px;
+    width: 40px;
+    height: 3px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--pmi-red), transparent);
+}
+
+/* ---------- HERO SECTION (BERANDA) ---------- */
+
+.hero-section {
+    position: relative;
+    background:
+        linear-gradient(120deg, rgba(206, 32, 41, 0.97), rgba(206, 32, 41, 0.85)),
+        url('https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat fixed;
+    color: #fff;
+    padding: 120px 0 160px;
+    overflow: hidden;
+}
+
+.hero-section::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at top right, rgba(255, 255, 255, 0.14), transparent 55%);
+    pointer-events: none;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+.hero-kpi {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 999px;
+    padding: .65rem 1.4rem;
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    font-size: .85rem;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 16px 40px rgba(15, 23, 42, 0.25);
+}
+
+.hero-kpi span.badge {
+    background: rgba(0, 0, 0, 0.35);
+}
+
+.hero-section h1 {
+    font-weight: 800;
+    text-shadow: 0 15px 45px rgba(15, 23, 42, 0.6);
+}
+
+.hero-section p.lead {
+    max-width: 540px;
+    margin-inline: auto;
+}
+
+.hero-blob {
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #ffffff, #ff8a9a);
+    opacity: .18;
+    top: -120px;
+    right: -120px;
+    filter: blur(4px);
+    animation: blobFloat 18s ease-in-out infinite alternate;
+}
+
+@keyframes blobFloat {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    50% {
+        transform: translate(-40px, 30px) scale(1.08);
+    }
+
+    100% {
+        transform: translate(20px, -20px) scale(0.98);
+    }
+}
+
+/* ---------- CARD & LAYOUT UTAMA ---------- */
+
+.card-interactive {
+    border: none;
+    border-radius: 1rem;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
+    transition: transform var(--transition-normal), box-shadow var(--transition-normal), border-color var(--transition-normal);
+    background-color: #fff;
+}
+
+.card-interactive:hover {
+    transform: translateY(-8px) scale(1.01);
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.16);
+    border-color: rgba(206, 32, 41, 0.24) !important;
+}
+
+.pill-muted {
+    display: inline-flex;
+    align-items: center;
+    padding: .25rem .8rem;
+    border-radius: 999px;
+    font-size: .78rem;
+    background-color: rgba(15, 23, 42, 0.04);
+    color: var(--pmi-muted);
+}
+
+/* Seksi Stok Darah Beranda */
+.stok-wrapper {
+    margin-top: -90px;
+}
+
+.stok-card {
+    border-radius: 1rem;
+    background: #fff;
+    box-shadow: 0 16px 45px rgba(15, 23, 42, 0.12);
+    padding: 1.5rem 1.75rem;
+}
+
+/* ---------- ANIMASI MASUK (SCROLL REVEAL) ---------- */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.reveal-delay-1 {
+    transition-delay: .1s;
+}
+
+.reveal-delay-2 {
+    transition-delay: .2s;
+}
+
+.reveal-delay-3 {
+    transition-delay: .3s;
+}
+
+/* ---------- HALAMAN AUTH (LOGIN / REGISTER) ---------- */
+
+.auth-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+        radial-gradient(circle at top left, rgba(206, 32, 41, 0.18), transparent 65%),
+        radial-gradient(circle at bottom right, rgba(15, 23, 42, 0.18), transparent 60%),
+        #f7f7fa;
+}
+
+.auth-card {
+    border: none;
+    border-radius: 1.4rem;
+    box-shadow: 0 24px 80px rgba(15, 23, 42, 0.18);
+    overflow: hidden;
+}
+
+.auth-hero {
+    background: linear-gradient(135deg, var(--pmi-red), var(--pmi-red-dark));
+    color: #fff;
+}
+
+.auth-hero h1 {
+    font-weight: 700;
+}
+
+.auth-logo {
+    width: 52px;
+    height: 52px;
+}
+
+/* ---------- ADMIN PANEL STYLES ---------- */
+
+.sidebar {
+    min-height: 100vh;
+    background: radial-gradient(circle at top left, #111827, #030712 55%);
+    color: #fff;
+    transition: width 0.3s ease;
+    box-shadow: 12px 0 32px rgba(15, 23, 42, 0.6);
+}
+
+.sidebar a {
+    color: #9ca3af;
+    text-decoration: none;
+    display: block;
+    padding: 12px 20px;
+    transition: background-color var(--transition-fast), color var(--transition-fast), padding-left var(--transition-fast), border-left-color var(--transition-fast);
+    border-left: 4px solid transparent;
+    border-radius: 0.5rem;
+    margin-inline: 4px;
+}
+
+.sidebar a:hover {
+    background: rgba(249, 250, 251, 0.04);
+    color: #f9fafb;
+    border-left-color: #ef4444;
+    padding-left: 24px;
+}
+
+.sidebar a.active {
+    background: linear-gradient(90deg, rgba(248, 113, 113, 0.18), transparent);
+    color: #fef2f2;
+    border-left-color: #ef4444;
+    font-weight: 600;
+}
+
+.main-content {
+    margin-left: 280px;
+    padding: 24px;
+}
+
+.card-stat {
+    border-radius: 1rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 14px 40px rgba(15, 23, 42, 0.35);
+}
+
+.card-stat:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 65px rgba(15, 23, 42, 0.55);
+}
+
+/* Style responsif untuk mobile admin */
+@media (max-width: 992px) {
+    .sidebar {
+        position: static;
+        width: 100%;
+        min-height: auto;
+        box-shadow: none;
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding-top: 20px;
+    }
+}
+
+/* ---------- ANIMASI LOGO PMI ---------- */
+
+@keyframes logoSpin {
+    0% {
+        transform: scale(0.8) rotate(0deg);
+        opacity: 0.2;
+    }
+
+    60% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(1) rotate(360deg);
+        opacity: 1;
+    }
+}
+
+.logo-animated {
+    animation: logoSpin 1.5s ease-out forwards;
+    transition: transform 0.3s ease-in-out;
+}
+
+.logo-animated:hover {
+    transform: scale(1.05);
+}
+
+.logo-brand-container {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+/* ---------- TOMBOL SCROLL TO TOP ---------- */
+
+.scroll-top-btn {
+    position: fixed;
+    bottom: 24px;
+    right: 20px;
+    z-index: 1040;
+    width: 52px;
+    height: 52px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    box-shadow: 0 18px 45px rgba(15, 23, 42, 0.35);
+    background: linear-gradient(135deg, var(--pmi-red), var(--pmi-red-dark));
+    color: #fff;
+}
+
+.scroll-top-btn i {
+    font-size: 1.1rem;
+}
+
+.scroll-top-btn.show {
+    display: flex !important;
+}
+
+/* ---------- FOOTER STYLES ---------- */
+
+.footer {
+    margin-top: auto;
+    margin-bottom: 0 !important;
+}
+
+.footer .hover-link {
+    transition: color var(--transition-fast), padding-left var(--transition-fast);
+    display: inline-block;
+}
+
+.footer .hover-link:hover {
+    color: #ffffff !important;
+    padding-left: 4px;
+}
+
+.footer .btn-outline-light:hover {
+    background-color: var(--pmi-red);
+    border-color: var(--pmi-red);
+    transform: scale(1.1);
+}
+
+.footer h5,
+.footer h6 {
+    letter-spacing: 0.02em;
+}
+
+.footer hr {
+    opacity: 0.1;
+}
+
+/* Fix untuk menghilangkan space di bawah footer */
+html,
+body {
+    overflow-x: hidden;
+}
+
+.footer .container {
+    padding-bottom: 0 !important;
+}
+
+footer {
+    padding-bottom: 0 !important;
+}
